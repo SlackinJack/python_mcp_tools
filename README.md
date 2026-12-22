@@ -5,7 +5,7 @@ Personal collection of MCP tools.
 ## Usage (LocalAI):
 0. Clone this project somewhere
 1. Configure `configuration.py` to your liking
-2. Make a venv in this folder, `pip install -r requirements.txt`
+2. `cd` to the project, run `setup.sh`
 3. Add a new MCP connector in LocalAI, "Local command"
 - Name: (any)
 - Only for agents: (any)
