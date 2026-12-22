@@ -2,6 +2,13 @@
 
 Personal collection of MCP tools.
 
+## Tools Provided:
+- FeedParser (Fetch RSS feeds)
+- OpenMeteo (Weather reports)
+- Random choice (Chooses randomly from a CSV input)
+- Selenium (Fetch websites)
+- YouTube Transcript API (Get transcripts from YouTube videos)
+
 ## Usage (LocalAI):
 0. Clone this project somewhere
 1. Configure `configuration.py` to your liking
