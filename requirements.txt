@@ -1,4 +1,8 @@
 mcp[cli]>=1.2.0
+pyyaml
+
+# ddgs_search
+ddgs
 
 # feedparser_fetch:
 aiohttp

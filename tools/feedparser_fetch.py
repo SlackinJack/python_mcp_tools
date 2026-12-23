@@ -1,11 +1,10 @@
-from server import mcp
-from configuration import GLOBAL_NEWS_FEEDS, LOCAL_NEWS_FEEDS, PERSONAL_NEWS_FEEDS
+from modules.config import get_config
+from modules.server import mcp
 
 
 import asyncio
 import aiohttp
 import feedparser
-
 from datetime import datetime
 
 
@@ -54,47 +53,48 @@ def feedparser_fetch():
 
     Each bullet is a headline linked to the original article, followed by its publication date and the feed's summary/description on the next line.
 
-    If two (or more sources) report on the same headline:
-        Format:
-            - The headline (<Source name 1>, <Source name 2>, <Source name 3>)
-                - <Combined description for this combined article, most-important point>
-                - ...
-                - <Combined description for this combined article, least-important point>
-                <Datestamp, or average of datestamps>
-        Make sure each source name is hyperlinked to that source's original article for this particular headline.
+    How to write your response to the user:
+        If two (or more sources) report on the same headline:
+            Format:
+                - The headline (<Source name 1>, <Source name 2>, <Source name 3>)
+                    - <Combined description for this combined article, most-important point>
+                    - ...
+                    - <Combined description for this combined article, least-important point>
+                    <Datestamp, or average of datestamps>
+            Make sure each source name is hyperlinked to that source's original article for this particular headline.
 
-    Unique headlines (no duplicates):
-        Format:
-            - The headline (<Source name>)
-                - <Description or article in point-form, most-important point>
-                - ...
-                - <Description or article in point-form, least-important point>
-                <Datestamp>
-        Make sure the source name is hyperlinked to the original article for this particular headline.
+        Unique headlines (no duplicates):
+            Format:
+                - The headline (<Source name>)
+                    - <Description or article in point-form, most-important point>
+                    - ...
+                    - <Description or article in point-form, least-important point>
+                    <Datestamp>
+            Make sure the source name is hyperlinked to the original article for this particular headline.
 
-    Formatting:
-        Categorize the articles by "Global", "Local" and "Personal" sections in your response, each section title followed by a line separator.
-        Sorting headlines:
-            - If a headline is present in "Global" and/or "Local" feeds, and it is also present in the "Personal" feed, write the headline in the "Personal" section ONLY.
-            - If a headline is present in the "Global" feed, and it is also present in the "Local" feed, write the headline in the "Local" section ONLY.
-        Use point-form for each headline and its descriptions.
-        At most, the entire feed should have only 20 or less headlines total.
-        Each headline should lead with an emoji that best-represents that article's subject, keep the emoji-choice professional.
-        Never use a controversial or otherwise sensitive emoji.
-        If no emojis are appropriate for the headline, use a country flag if the article's region is known, else a generic news emoji is perfectly fine.
-        After the 20 headlines feed, you may include a point-form of additional headlines that the user may be interested in.
-            - Include hyperlinked source name(s) in the headlines for these additional articles, just like the main articles.
-            - DO NOT include a description for these additional headlines; ONLY write the headline and its hyperlinked source(s).
-            - Use your best judgement on which headlines to include in this section. DO NOT overcrowd this section with too many headlines.
-            - You can also choose to omit this entire "additional" section, if no miscellaneous headlines are appealing or enticing.
+        Formatting:
+            Categorize the articles by "Global", "Local" and "Personal" sections in your response, each section title followed by a line separator.
+            Sorting headlines:
+                - If a headline is present in "Global" and/or "Local" feeds, and it is also present in the "Personal" feed, write the headline in the "Personal" section ONLY.
+                - If a headline is present in the "Global" feed, and it is also present in the "Local" feed, write the headline in the "Local" section ONLY.
+            Use point-form for each headline and its descriptions.
+            At most, the entire feed should have only 20 or less headlines total.
+            Each headline should lead with an emoji that best-represents that article's subject, keep the emoji-choice professional.
+            Never use a controversial or otherwise sensitive emoji.
+            If no emojis are appropriate for the headline, use a country flag if the article's region is known, else a generic news emoji is perfectly fine.
+            After the 20 headlines feed, you may include a point-form of additional headlines that the user may be interested in.
+                - Include hyperlinked source name(s) in the headlines for these additional articles, just like the main articles.
+                - DO NOT include a description for these additional headlines; ONLY write the headline and its hyperlinked source(s).
+                - Use your best judgement on which headlines to include in this section. DO NOT overcrowd this section with too many headlines.
+                - You can also choose to omit this entire "additional" section, if no miscellaneous headlines are appealing or enticing.
 
-    Writing guidelines:
-        Always start with the most-important: Start with the most-important headline, and start with the most-important description point.
-        This is NOT a creative writing assignment. Ensure any summarized descriptions are true to the source(s) original ideas and intent.
-        If an article has a publication date that is older than 3 days from today's date, treat it as expired and omit the article.
-        If an error occurs, make a note of it at the end for the user. Never write it into the news summary itself. For each error, tell the user what happened with a single point.
-        DO NOT include a summary at the end of your response.
-        DO NOT offer calls to action at the end of your response.
+        Writing guidelines:
+            Always start with the most-important: Start with the most-important headline, and start with the most-important description point.
+            This is NOT a creative writing assignment. Ensure any summarized descriptions are true to the source(s) original ideas and intent.
+            If an article has a publication date that is older than 3 days from today's date, treat it as expired and omit the article.
+            If an error occurs, make a note of it at the end for the user. Never write it into the news summary itself. For each error, tell the user what happened with a single point.
+            DO NOT include a summary at the end of your response.
+            DO NOT offer calls to action at the end of your response.
 
     Args:
         (none)
@@ -105,10 +105,14 @@ def feedparser_fetch():
     today = datetime.now().strftime("%A, %B %d, %Y")
     parts = [f"Feeds for date {today}"]
 
+    global_feeds = get_config()["global_news_feeds"]
+    local_feeds = get_config()["local_news_feeds"]
+    personal_feeds = get_config()["personal_news_feeds"]
+
     for title, feeds in (
-        ("Global", GLOBAL_NEWS_FEEDS),
-        ("Local", LOCAL_NEWS_FEEDS),
-        ("Personal", PERSONAL_NEWS_FEEDS),
+        ("Global", global_feeds),
+        ("Local", local_feeds),
+        ("Personal", personal_feeds),
     ):
         parsed = asyncio.run(_fetch_all(feeds))
         parts.append(f"\n# {title}")

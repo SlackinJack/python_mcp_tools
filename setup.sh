@@ -1,6 +1,5 @@
 rm -r .venv
+cp -n configuration.yaml configuration.user.yaml
 python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-pip check
+./install_requirements.sh
 deactivate

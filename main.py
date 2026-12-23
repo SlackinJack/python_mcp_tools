@@ -1,5 +1,6 @@
-from server import mcp
+from modules.server import mcp
 import tools
+
 
 if __name__ == "__main__":
     mcp.run(transport="stdio")

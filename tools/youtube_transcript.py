@@ -1,4 +1,5 @@
-from server import mcp
+# from modules.config import get_config
+from modules.server import mcp
 
 
 import youtube_transcript_api as api
